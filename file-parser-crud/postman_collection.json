@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "File Parser CRUD API",
+    "description": "Complete API collection for file upload, parsing, and management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Upload File",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/files",
+          "host": ["{{base_url}}"],
+          "path": ["files"]
+        }
+      }
+    },
+    {
+      "name": "Get File Progress",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/files/{{file_id}}/progress",
+          "host": ["{{base_url}}"],
+          "path": ["files", "{{file_id}}", "progress"]
+        }
+      }
+    },
+    {
+      "name": "Get File Content",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/files/{{file_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["files", "{{file_id}}"]
+        }
+      }
+    },
+    {
+      "name": "List All Files",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/files",
+          "host": ["{{base_url}}"],
+          "path": ["files"]
+        }
+      }
+    },
+    {
+      "name": "Delete File",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/files/{{file_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["files", "{{file_id}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "file_id",
+      "value": ""
+    }
+  ]
+}
